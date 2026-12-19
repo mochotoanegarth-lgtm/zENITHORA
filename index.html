@@ -98,7 +98,8 @@ async function refreshGoldIntraday(){
 }
 function startGoldLiveFeed(){refreshGoldSpot();refreshGoldIntraday();setInterval(refreshGoldSpot,60000);setInterval(refreshGoldIntraday,300000)}
 
-renderLessonList();tab('overview',document.querySelector('.side button'))}
+renderLessonList();
+startGoldLiveFeed();tab('overview',document.querySelector('.side button'))}
 function showHome(){document.getElementById('academy').style.display='none';document.getElementById('home').style.display='block';window.scrollTo(0,0)}
 function showCurriculum(e){if(e)e.preventDefault();if(document.getElementById('academy').style.display==='block'){tab('lessons',document.querySelectorAll('.side button')[1]);document.getElementById('academy').scrollIntoView({behavior:'smooth'});}else{document.getElementById('curriculum').scrollIntoView({behavior:'smooth'});}}
 function tab(id,btn,verified=false){const ids=['overview','lessons','visual','quiz','journal','resources','premium'];if(id==='premium'&&!verified){pendingPremiumAuth=true;const gate=document.getElementById('accessGate');document.querySelector('#accessGate h2').textContent='Verify Premium access';document.querySelector('#accessGate .gate-card p').textContent='Enter your Premium access key again. Your one-time student key works again on the device where it was first activated. The owner password works on any device.';document.getElementById('activateForexAccess').textContent='Unlock Premium Academy';document.getElementById('forexAccessKey').value='';document.getElementById('gateStatus').textContent='';gate.style.display='grid';return;}ids.forEach(x=>document.getElementById('tab-'+x).classList.toggle('hidden',x!==id));document.querySelectorAll('.side button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');if(id==='lessons')renderLessonList();if(id==='premium')renderPremiumList()}
